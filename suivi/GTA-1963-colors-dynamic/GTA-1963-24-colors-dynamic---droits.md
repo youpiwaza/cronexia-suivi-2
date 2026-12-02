@@ -100,6 +100,30 @@ Résolution tuile et résolution mouvement, sans `$typesGraphql`. Specs dans la 
 ---
 ---
 
+## Graphiques de soldes
+
+Ces écrans ne sont pas des pastilles d'événement. Ils lisent encore `colorsEvents.custom` pour `CP`, `RTT` et `TT` : `couleur` = `borderCss` du bloc `light`, `couleurLight` = `bgCss`. Le brief [15](./GTA-1963-15-colors-dynamic---events.md) ne les édite pas. Ici, on arrête cette lecture.
+
+Le hex stocké du droit est la référence. Bordure et fond viennent de `colorConfigFromHex` (`cronexia-gta-front-v2/app/src/_utility/color/function/color-from-hex.ts`). Pas un second catalogue `Event` `CP` / `RTT` / `TT`. `DRC` n'est pas dans ce trio.
+
+| Code event | Droit | Bordure actuelle | Fond actuel |
+| --- | --- | --- | --- |
+| `CP` | `DCP` | `#1A56E8` | `#8FB8FF` |
+| `RTT` | `DRTT` | `#A62FD4` | `#E3B8F5` |
+| `TT` | `rightBalanceTt` | `#2FB8D4` | `#A8E6F0` |
+
+- `cronexia-gta-front-v2/app/src/routes/functions/cronexia/workflow/soldes-conges-chart.helpers.ts` — définit `SOLDE_CONGE_COLORS`
+- `cronexia-gta-front-v2/app/src/routes/functions/cronexia/soldes-conges/build-soldes-conges-from-quantity-sums.ts`
+- `cronexia-gta-front-v2/app/src/routes/functions/cronexia/soldes-conges/build-soldes-conges-from-quantity-sums.spec.ts` — les assertions suivent les nouvelles couleurs. La spec reste dans la CI si elle n'importe pas `$typesGraphql`
+- `cronexia-gta-front-v2/app/src/routes/components/cronexia/rights-hr-individual/HrIndividualRightsKpiDaysCard.svelte`
+- `cronexia-gta-front-v2/app/src/routes/components/cronexia/rights-hr-individual/HrIndividualRightsKpiHoursCard.svelte`
+- `cronexia-gta-front-v2/app/src/routes/components/cronexia/rights-employee/EmployeeRightsDonut.svelte`
+- `cronexia-gta-front-v2/app/src/routes/components/cronexia/vacation-rights/build-vacation-solde-cards.ts`
+
+---
+---
+---
+
 ## Onglet Droits
 
 Panneau `droits` de `demo/(page)/color-dynamic/+page.svelte`. Les autres panneaux restent « à venir ».
@@ -117,4 +141,5 @@ Pas de formulaire d'édition.
 - Bandes Droits / Traitements / Soldes, ligne clôturée, ligne sélectionnée, texte prévisionnel : elles restent dans `color-right.const.ts`.
 - `HrRightsUnitBadge.svelte` est déjà un `Badge` thème (`primary` ou `secondary`, heures ou jours). Pas de hex stocké.
 - `colorsRight.balance` et `colorsRight.movement` restent exportés. Les tuiles et les lignes de mouvement n'y lisent plus.
+- Les graphiques de soldes arrêtent de lire `colors-events.const.ts`. Ce fichier n'est pas édité ici non plus.
 - L'agent ne lance pas `bun run test`.

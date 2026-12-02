@@ -1,47 +1,66 @@
 ═══════════════════════════════════════════════════════
 🔴 MERCURIUS ERROR DEBUG
 ═══════════════════════════════════════════════════════
-Error message: Forbidden Exception
-Error path: [ 'createEventByDay' ]
-Error locations: [
-  {
-    "line": 3,
-    "column": 5
-  }
-]
+Error message: Graphql validation error
+Error path: undefined
+Error locations: undefined
 Error extensions: {}
 ───────────────────────────────────────────────────────
-Original Error name: ForbiddenException
-Original Error message: Forbidden Exception
-Original Error: ForbiddenException: Forbidden Exception
-    at EventByDaysResolver.createEventByDay (/Users/pierre-olivier/cronexia/cronexia-gta-back/app/src/event-by-days/event-by-days.resolver.ts:1215:15)
-    at /Users/pierre-olivier/cronexia/cronexia-gta-back/app/node_modules/@nestjs/core/helpers/external-context-creator.js:67:33 {
-  response: {
-    errorCronexia: {
-      cronexiaCode: 'CRO_EROR_000000003',
-      criticity: 'error',
-      'fr-FR': [Object],
-      messageTech: 'EventRangeOnResourcesResolver/EventByDaysResolver > createEvent(RangeOnResource|ByDay) > eventId not resolvable from event.connect'
+Original Error name: FastifyError
+Original Error message: Graphql validation error
+Original Error: FastifyError [Error]: Graphql validation error
+    at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:518:21)
+    at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
+    at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
+    at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
+    at Object.handler (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:338:14) {
+  code: 'MER_ERR_GQL_VALIDATION',
+  statusCode: 400,
+  errors: [
+    GraphQLError: Cannot query field "color" on type "WorkflowResourceTypedEventByDayEventModel". Did you mean "code"?
+        at Object.Field (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/validation/rules/FieldsOnCorrectTypeRule.js:80:13)
+        at Object.enter (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/language/visitor.js:342:32)
+        at Object.enter (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/TypeInfo.js:834:27)
+        at visit (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/language/visitor.js:219:21)
+        at validate (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/validation/validate.js:160:24)
+        at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:557:32)
+        at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
+        at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
+        at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
+        at Object.handler (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:338:14) {
+      path: undefined,
+      locations: [Array],
+      extensions: [Object: null prototype] {}
     }
-  },
-  status: 403,
-  options: {}
+  ]
 }
 ───────────────────────────────────────────────────────
 All execution errors:
-  [0] Forbidden Exception
-      at line 3, column 5
+  [0] Graphql validation error
 ═══════════════════════════════════════════════════════
 More details
 ---
-ForbiddenException: Forbidden Exception
-    at EventByDaysResolver.createEventByDay (/Users/pierre-olivier/cronexia/cronexia-gta-back/app/src/event-by-days/event-by-days.resolver.ts:1215:15)
-    at /Users/pierre-olivier/cronexia/cronexia-gta-back/app/node_modules/@nestjs/core/helpers/external-context-creator.js:67:33 {
-  path: [ 'createEventByDay' ],
-  locations: [ { line: 3, column: 5 } ],
+FastifyError: Graphql validation error
+    at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:518:21)
+    at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
+    at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
+    at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
+    at Object.handler (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:338:14) {
+  path: undefined,
+  locations: undefined,
   extensions: [Object: null prototype] {}
 }
 ---
 ---
 ---
-{"level":30,"time":1790000296781,"pid":12257,"hostname":"MacBookPro.lan","reqId":"req-1e1","res":{"statusCode":403},"responseTime":18.513416999951005,"msg":"request completed"}
+!originalError instanceof HttpException
+
+---
+
+[
+  {
+    message: 'Graphql validation error',
+    locations: undefined,
+    path: undefined
+  }
+]

@@ -141,3 +141,17 @@ Pas de formulaire d'édition. L'édition reste `admin/events`.
 - `colors-events.const.ts` et l'ancienne page `demo/(page)/color/` restent. Les pages vivantes n'y lisent plus la couleur.
 - Statuts de workflow : brief [17](./GTA-1963-17-colors-dynamic---workflow-statuts.md).
 - L'agent ne lance pas `bun run test`.
+
+---
+---
+---
+
+## Implémenté
+
+Un seul `Event.color` en base (`String?`, `#` + 6 hex). Pas de paire clair/sombre, pas de ligne `ColorPalette`. `colorConfigFromHex` prend ce hex pour le fond clair et en dérive liseré, texte et le trio sombre.
+
+Résolution : hex valide, sinon type puis télétravail puis astreinte puis déplacement, sinon `#073A61`. Les pages vivantes (admin, planning, calendrier, déclarations, anomalies, mini-calendrier, notifications, widget planning) peignent avec l'event chargé. `colors-events.const.ts` n'est plus la source.
+
+Les tableaux ci-dessus sont le premier jet (texte saturé). Le seed écrit maintenant l'ancien fond pastel, sinon le fond subtle du thème clair : `CP` `#8FB8FF`, `JF` `#FFE066`, danger `#FFE0DB`, succès `#D9FBD0`, warning `#FFEFCA`. `ABSCREDH` `#C1E1CC`, `ABSCREDJ` `#D2C1E1`, `PAN_JOU` `#C7EBFF`, `RET` `#E1EFF9`. Calendrier : `JFC` et `RENTREE` `#E1EFF9`, `JFNC` `#C7EBFF`.
+
+`createMany` ne met pas à jour les lignes déjà seedées. Une base existante garde l'ancien hex tant qu'on ne réapplique pas cette carte.
