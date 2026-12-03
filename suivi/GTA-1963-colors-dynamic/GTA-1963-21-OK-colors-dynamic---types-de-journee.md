@@ -69,5 +69,6 @@ Pas de formulaire d'édition.
 ## Hors de ce brief
 
 - Jours fériés, vacances scolaires, `CalendarDayType` : [26](./GTA-1963-26-colors-dynamic---vacances-scolaires.md).
-- `colors-day-type.const.ts` reste exporté. L'icône n'y lit plus. L'ancienne page `demo/(page)/color/` n'est pas éditée.
+- `colors-day-type.const.ts` reste exporté. L'icône n'y lit plus.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

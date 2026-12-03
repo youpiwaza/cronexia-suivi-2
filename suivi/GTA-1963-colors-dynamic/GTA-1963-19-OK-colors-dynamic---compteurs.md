@@ -87,5 +87,6 @@ Pas de formulaire d'édition.
 
 ## Hors de ce brief
 
-- `colors-counters.const.ts` reste exporté. Les pastilles vivantes n'y lisent plus. L'ancienne page `demo/(page)/color/` n'est pas modifiée.
+- `colors-counters.const.ts` reste exporté. Les pastilles vivantes n'y lisent plus.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

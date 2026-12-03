@@ -101,5 +101,5 @@ Pas de formulaire.
 - Pas de colonne `color` sur `CalendarDay` ni `CalendarDayType`.
 - `colorsCalendarSchoolHolidayZones` reste exporté. Les helpers de zone n'y lisent plus.
 - La rotation de tokens d'un type sans événement reste dans `calendar-day-type-colors.ts`.
-- La page démo historique `demo/components/color` n'est pas éditée.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

@@ -100,4 +100,5 @@ Pas de formulaire d'édition.
 - Statuts, états debug, pastille de type : [17](./GTA-1963-17-colors-dynamic---workflow-statuts.md).
 - `WidgetValidationDemandes.svelte` ne calcule pas la couleur. Les pastilles sont `Event`, `Schedule` ou `DemandTypeLabel` ([15](./GTA-1963-15-colors-dynamic---events.md), [13](./GTA-1963-13-colors-dynamic---schedules.md), [22](./GTA-1963-22-colors-dynamic---types-de-demande.md)). Le statut reste le brief 17. `Workflow.color` ne repeint pas ces pastilles.
 - `colorsWorkflow`, `colorsWorkflowStatus`, `colorsWorkflowPlanningStatus` restent pour ces statuts. La définition n'y lit plus sa couleur.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

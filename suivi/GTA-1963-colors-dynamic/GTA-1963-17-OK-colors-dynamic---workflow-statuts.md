@@ -12,16 +12,18 @@ Le `code` est la valeur d'enum, sauf `validatedPending`, qui n'est pas une valeu
 
 ## États
 
-`colors-workflow-status.const.ts`, bloc `state`. Hex = `textCss` du bloc `light`. C'est déjà la teinte saturée. Pas le fond pastel.
+`colors-workflow-status.const.ts`, bloc `state`. Hex = `textCss` du bloc `light`. C'est déjà la teinte saturée. Pas le fond pastel. `pending` et `awaitingAttachements` font exception : leur hex stocké est le fond pastel.
 
 | Code | Hex |
 | --- | --- |
 | `draft` | `#0097EB` |
-| `pending` | `#E5780B` |
-| `awaitingAttachements` | `#9C7A00` |
+| `pending` | `#FFEACB` |
+| `awaitingAttachements` | `#FFEACB` |
 | `validated` | `#25B003` |
 | `refused` | `#FA3B1D` |
 | `cancelled` | `#525B75` |
+
+`pending` et `awaitingAttachements` stockent le fond pastel `#FFEACB`. Dérivation : texte `#7A4900`, liseré `#FFBD5B`.
 
 `validatedPending` — `#A68400`, `textCss` de `validatedPendingColor`. Affiché « Validée - En attente » quand le premier niveau a validé et qu'un suivant n'a pas statué (`partiallyValidatedWorkflowColor`). `labelLong` le dit : ce n'est pas un `WorkflowStateEnum`.
 
@@ -130,5 +132,6 @@ Pas de formulaire d'édition.
 
 - `Workflow.color` : déjà écrit au brief [16](./GTA-1963-16-colors-dynamic---workflows.md).
 - `PlanningWorkflowValidatorBadge.svelte` reste `--cronexia-warning` et les tokens de surface. Ce n'est pas une couleur de statut.
-- Les consts restent exportées. Les pastilles vivantes n'y lisent plus. L'ancienne page `demo/(page)/color/` n'est pas modifiée.
+- Les consts restent exportées. Les pastilles vivantes n'y lisent plus.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

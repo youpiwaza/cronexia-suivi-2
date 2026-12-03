@@ -73,4 +73,5 @@ Pas de formulaire d'édition.
 - Statuts et pastille de type workflow : [17](./GTA-1963-17-colors-dynamic---workflow-statuts.md).
 - Entrée / Sortie d'un pointage : [23](./GTA-1963-23-colors-dynamic---pointages.md). `demandClocking` est la famille de demande, pas la puce Entrée ou Sortie.
 - `colors-demand-type.const.ts` reste exporté. `DemandTypeLabel` n'y lit plus.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

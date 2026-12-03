@@ -65,4 +65,5 @@ Pas de formulaire d'édition. Pas une liste de pointages.
 
 - Demande de surcharge de pointage : [22](./GTA-1963-22-colors-dynamic---types-de-demande.md), code `demandClocking`.
 - `colors-clocking.const.ts` reste exporté. Le widget n'y lit plus.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

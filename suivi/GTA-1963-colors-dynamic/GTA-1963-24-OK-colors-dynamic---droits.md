@@ -142,4 +142,5 @@ Pas de formulaire d'édition.
 - `HrRightsUnitBadge.svelte` est déjà un `Badge` thème (`primary` ou `secondary`, heures ou jours). Pas de hex stocké.
 - `colorsRight.balance` et `colorsRight.movement` restent exportés. Les tuiles et les lignes de mouvement n'y lisent plus.
 - Les graphiques de soldes arrêtent de lire `colors-events.const.ts`. Ce fichier n'est pas édité ici non plus.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

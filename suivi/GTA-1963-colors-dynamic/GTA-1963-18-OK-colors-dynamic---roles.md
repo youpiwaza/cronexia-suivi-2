@@ -80,4 +80,5 @@ Pas de formulaire d'édition.
 ## Hors de ce brief
 
 - Menus, même s'ils filtrent par rôle : [25](./GTA-1963-25-colors-dynamic---menus.md). Pas de couleur sur `MenuLink`.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

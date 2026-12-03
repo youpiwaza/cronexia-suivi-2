@@ -84,12 +84,12 @@ L'utilitaire de dérivation est pur (pas d'import `$typesGraphql`) et reste dans
 
 ### 🎨 Référence visuelle actuelle
 
-Page laissée en place :
+Legacy. On ne l'édite pas.
 
 - cronexia-gta-front-v2\app\src\routes\(app)\(without-filters)\demo\(page)\color\+page.svelte
 - Tableaux dans cronexia-gta-front-v2\app\src\routes\(app)\(without-filters)\demo\components\color\ (events, schedules, compteurs, types de champs)
 
-La nouvelle page est une route sœur, banc de test rempli au fil des briefs. Voir [la page démo](./GTA-1963-08-colors-dynamic---page-demo-couleurs.md).
+Aucun brief n'écrit dans `demo/(page)/color/` ni dans `demo/components/color/`. La nouvelle page est une route sœur, banc de test rempli au fil des briefs. Voir [la page démo](./GTA-1963-08-colors-dynamic---page-demo-couleurs.md).
 
 ### Hors de ce ticket
 

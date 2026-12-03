@@ -59,7 +59,7 @@ Les lignes passent par le findMany du brief [11](./GTA-1963-11-colors-dynamic---
 
 Résolution, sans `$typesGraphql` : hex de la ligne, sinon `#54575A`. Spec dans la CI.
 
-L'ancienne page `demo/(page)/color/` n'est pas éditée. Elle passe par `FieldTypeBadge`, donc elle suivra ce chargement.
+`demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas. La page passe par `FieldTypeBadge`, donc elle suivra ce chargement.
 
 ---
 ---
@@ -81,4 +81,5 @@ Pas de formulaire d'édition.
 
 - Couleur d'une fiche ressource : il n'y en a pas.
 - `colors-field-type.const.ts` reste exporté. `FieldTypeBadge` n'y lit plus.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.

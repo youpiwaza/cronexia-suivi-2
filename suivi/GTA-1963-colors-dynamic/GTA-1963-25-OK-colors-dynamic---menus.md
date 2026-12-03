@@ -72,5 +72,5 @@ Pas de formulaire.
 - Pas de ligne dans le seed required de `ColorPalette`.
 - `colorsMenus` reste exporté. La toolbar et le filtre continuent de le lire.
 - Les tokens génériques (`generic-colors-from-theme.const.ts`) restent hors sujet.
-- La page démo historique `demo/components/color` n'est pas éditée.
+- `demo/(page)/color/` et `demo/components/color/` restent legacy. On ne les édite pas.
 - L'agent ne lance pas `bun run test`.
