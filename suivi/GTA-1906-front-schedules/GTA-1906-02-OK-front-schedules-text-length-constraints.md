@@ -1,4 +1,4 @@
-# Contraintes de longueur des champs texte
+# ✅ Terminé / Contraintes de longueur des champs texte
 
 Les plafonds de `code`, libellé court et libellé long sont lus dans la table `Config`. Ils ne sont pas figés dans le schéma Prisma ni dans GraphQL.
 

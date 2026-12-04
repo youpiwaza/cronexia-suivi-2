@@ -27,7 +27,7 @@ Contraintes:
 
 ## Travaux préliminaires
 
-### ⛓️ Contraintes de tailles de champs textes dynamiques
+### ✅ Terminé / ⛓️ Contraintes de tailles de champs textes dynamiques
 
 De nouvelle contraintes de limitation du nombre de caractères de certaines chaines de caractères est à implémenter, de manière dynamique
 
@@ -43,38 +43,21 @@ De nouvelle contraintes de limitation du nombre de caractères de certaines chai
 
 ---
 
-### 🎨 Couleurs dynamiques
+### ✅ Terminé / 🎨 Couleurs dynamiques
 
-Actuellement les couleurs sont gérées en dur dans le front. Il faut les rendre dynamique.
+cf. cronexia-suivi-2\suivi\GTA-1963-colors-dynamic\GTA-1963-13-OK-colors-dynamic---schedules.md
 
-- 💾 Nouvelle table rapide pour stockage des couleurs par défaut
-- 💾 Stockage d'un code hexadécimal dédié dans la table concernée ~ `schedule.prisma`
-  - optionnel avec valeur par défaut
-  - Chaine de caractères > 7 caractères maximum
-- Mise à jour de l'ensemble du flux de données
-  - Backend
-    - NestJs
-    - GraphQL
-  - Frontend
-    - query graphql
-    - api (si besoin)
-    - hors scope: mise à jour de chacune des pages
-- 🎨🦾🧰 Front > fonction utilitaire réutilisable de génération de l'ensemble des couleurs dérivées (texte, contour, fond, & même chose pour les couleurs du thème "sombre")
-- ⬆️🎨 Remplacer dans l'ensemble des pages front concernées
-  - 🧮 Inventorier
-- ⚰️ Supprimer les valeurs en dur deprecated
-
-#### A passer également pour les Events
+#### ✅ Terminé / A passer également pour les Events
 
 Moez travaille dessus, ça évitera le doublon de réflexion et les éventuels conflits
 
 Inclus les absences
 
-#### A passer également pour les SSD / plages horaires
+#### ✅ Terminé / A passer également pour les SSD / plages horaires
 
 Tant qu'on a les mains dedans
 
-#### A passer également pour les Workflows
+#### ✅ Terminé / A passer également pour les Workflows
 
 Tant qu'on a les mains dedans
 
@@ -115,7 +98,7 @@ Réutiliser le composant `TableAdvanced` (cronexia-gta-front-v2\app\src\routes\c
 
 ## Page des détails
 
-TODO
+Fiche `/admin/schedules/{code}` et création `/admin/schedules/new` : [06](./GTA-1906-06-front-schedules-page-fiche.md). Le panneau sous le tableau de l'accueil n'a pas de route : [05](./GTA-1906-05-front-schedules-page-accueil.md).
 
 ---
 ---
@@ -125,10 +108,36 @@ TODO
 
 Les plafonds de longueur sont gérés côté backend. Voir [les contraintes de longueur](./GTA-1906-02-front-schedules-text-length-constraints.md).
 
+Un brief par onglet :
+
+- Général et pointages : [07](./GTA-1906-07-front-schedules-formulaire-general-pointages.md)
+- Plages et événements : [08](./GTA-1906-08-front-schedules-formulaire-plages.md)
+- Paramètres à historique : [09](./GTA-1906-09-front-schedules-formulaire-parametres.md)
+
 ---
 ---
 ---
 
 ## Fonctions avancée de convénience
 
-TODO, ~ dupliquer
+TODO, ~ dupliquer. Pas de brief tant que le comportement n'est pas décrit.
+
+---
+---
+---
+
+## Découpage
+
+| Brief | Sujet |
+| --- | --- |
+| [02](./GTA-1906-02-front-schedules-text-length-constraints.md) | Plafonds de longueur. Terminé |
+| [03](./GTA-1906-03-front-schedules-composants-reutilisables.md) | Composants réutilisables |
+| [04](./GTA-1906-04-front-schedules-donnees.md) | Données, mapper, routes catalogue |
+| [05](./GTA-1906-05-front-schedules-page-accueil.md) | Page d'accueil `/admin/schedules` |
+| [06](./GTA-1906-06-front-schedules-page-fiche.md) | Coquille de la fiche |
+| [07](./GTA-1906-07-front-schedules-formulaire-general-pointages.md) | Formulaire Général et pointages |
+| [08](./GTA-1906-08-front-schedules-formulaire-plages.md) | Formulaire Plages et événements |
+| [09](./GTA-1906-09-front-schedules-formulaire-parametres.md) | Formulaire Paramètres à historique |
+| [10](./GTA-1906-10-front-schedules-retrait-integration.md) | Retrait de `/_dev/integration/schedules` |
+
+Ordre : 03 et 04 en parallèle, puis 05 et 06, puis 07, 08 et 09, puis 10.

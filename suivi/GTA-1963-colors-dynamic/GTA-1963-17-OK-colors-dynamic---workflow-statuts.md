@@ -41,9 +41,9 @@ Hex du token `subtle`, `text-emphasis` clair.
 | --- | --- | --- |
 | `notApplicable` | `#525B75` | `secondary` |
 | `pendingLowerLevel` | `#BC3803` | `warning` |
-| `cancellationRequested` | `#BC3803` | `warning` |
+| `cancellationRequested` | `#E6B294` | `palette-1-01` (rang 1, teinte 22°) |
 
-`notApplicable` a le même hex que `cancelled`. `pendingLowerLevel` et `cancellationRequested` partagent le leur. C'est déjà le cas à l'écran. Deux lignes quand même : la lecture se fait par `code`.
+`notApplicable` a le même hex que `cancelled`. `pendingLowerLevel` garde le sien. `cancellationRequested` est le fond pastel de `palette-1-01`. Deux lignes quand même : la lecture se fait par `code`.
 
 ---
 ---
