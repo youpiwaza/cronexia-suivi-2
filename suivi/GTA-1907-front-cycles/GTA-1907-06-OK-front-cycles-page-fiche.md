@@ -33,7 +33,7 @@ Pas de `cycles/+layout.server.ts`. Ce layout envelopperait aussi l'accueil, qui 
 
 Le load partagé (liste des cycles, horaires catalogue, palette, références) est celui du groupe `(fiche)`. `[code]/+page.server.ts` ajoute la fiche. `new/` n'appelle pas par code.
 
-Fiche. `GET /api/cycles/catalog?code=`. Le corps utile est `data.cycle`, puis `toCatalogCycle`, avec les horaires de `GET /api/schedules/catalog`. Un code inconnu lève Prisma `P2025` sans erreur Cronexia : `handleGraphQLResponse` répond `{ success: true, data: [] }`, sans `message`. `data.cycle` absent (ce tableau vide compris) est l'écran d'erreur, même phrase locale : « Cycle introuvable. » `success` faux, ou appel sans JSON : `message`, ou le message de l'exception. Dans les deux cas, un retour vers `/admin/cycles`. Pas de formulaire, pas de brouillon vide.
+Fiche. `GET /api/cycles/catalog?code=`. Le corps utile est `data.cycle`, puis `toCatalogCycle`, avec les horaires de `GET /api/schedules/catalog`. `frozenMessage` est gardé à côté du brouillon. Il ne passe pas par `toCatalogCycle`. Absent ou vide : null. Un code inconnu lève Prisma `P2025` sans erreur Cronexia : `handleGraphQLResponse` répond `{ success: true, data: [] }`, sans `message`. `data.cycle` absent (ce tableau vide compris) est l'écran d'erreur, même phrase locale : « Cycle introuvable. » `success` faux, ou appel sans JSON : `message`, ou le message de l'exception. Dans les deux cas, un retour vers `/admin/cycles`. Pas de formulaire, pas de brouillon vide. `/new` n'a pas de `frozenMessage`.
 
 Création. Brouillon posé tel quel, pas via `toCatalogCycle` : cette fonction attend la forme API. Pas non plus `cycleParametersFixture`.
 
@@ -70,9 +70,11 @@ Le formulaire actuel (`CycleCatalogForm.svelte`) reste l'écran. On ne crée pas
 
 Changer de cycle, revenir au catalogue, ouvrir « Ajouter », dupliquer, ou quitter la page par le menu alors que le brouillon est sale : la modale déjà dans `CycleCatalogPage` (« Quitter sans enregistrer ? »). Trois issues : rester, quitter sans enregistrer, enregistrer et quitter. Une fiche qui ne peut pas être enregistrée ne part pas : on reste dessus.
 
+Enregistrer et quitter n'enchaîne le catalogue, le sélecteur ou les flèches qu'après un enregistrement réussi. Un échec laisse la fiche ouverte. La navigation en attente reste.
+
 `beforeNavigate` annule la navigation le temps de cette modale, comme `AdminUserRights`. Le bandeau d'outils et le sélecteur passent par la même fonction.
 
-Après une création réussie, l'adresse devient `/admin/cycles/{code}` du code enregistré. Un code modifié sur une fiche existante met l'adresse à jour au même moment. Ce changement n'enchaîne pas un load qui remplacerait le brouillon. La ligne enregistrée est insérée ou remplacée dans la liste en mémoire, puis la liste est retriée, pour que précédent, suivant et le compteur la comptent. L'update cible `where: { id: idCycle }` (`id` est le champ GraphQL), pas le code affiché dans l'URL.
+Après une création réussie, l'adresse devient `/admin/cycles/{code}` du code enregistré. Un code modifié sur une fiche existante met l'adresse à jour au même moment. Ce changement n'enchaîne pas un load qui remplacerait le brouillon. La ligne enregistrée est insérée ou remplacée dans la liste en mémoire, puis la liste est retriée, pour que précédent, suivant et le compteur la comptent. Cette copie est `$state.snapshot` du brouillon enregistré. Pas `structuredClone` : les paramètres et `scheduleCodes` sont du `$state`, et `structuredClone` plante (`DataCloneError`). Le `goto` ne part alors jamais. L'update cible `where: { id: idCycle }` (`id` est le champ GraphQL), pas le code affiché dans l'URL.
 
 Dupliquer copie le cycle ouvert dans un brouillon de création, sans mutation. Code `${code}_2`, libellés suffixés ` (copie)`, composition et paramètres repris. Le brouillon est déjà sale. L'adresse devient `/admin/cycles/new`. L'enregistrement est le create du brief 04. Un code trop long pour le plafond est refusé par l'API. Ce brief ne le tronque pas.
 
@@ -84,7 +86,7 @@ Dupliquer copie le cycle ouvert dans un brouillon de création, sans mutation. C
 
 Le comportement est accroché par la fiche (`attachPageBehavior`), et retiré dans `onDestroy`. L'accueil garde le sien.
 
-`formActions` : `create`, `save` seulement quand Enregistrer est présent, `cancel` sur une fiche sale ou une création, `delete` sur une fiche existante. Pas `edit` : un handler `null` laisserait le bouton, grisé. `onDuplicate` est posé : Dupliquer n'est pas une `formAction`. `formState.isCreateMode` est vrai sur `/new`, pour que Annuler reste actif sur une création jamais modifiée.
+`formActions` : `create`, `save` seulement quand Enregistrer est présent, `cancel` sur une fiche sale ou une création, `delete` sur une fiche existante qui n'est pas l'écran d'erreur. Pas `edit` : un handler `null` laisserait le bouton, grisé. `onDuplicate` est posé : Dupliquer n'est pas une `formAction`. `formState.isCreateMode` est vrai sur `/new`, pour que Annuler reste actif sur une création jamais modifiée. `/new` et « Cycle introuvable. » n'ont pas Supprimer.
 
 | Action | Fiche |
 | --- | --- |
@@ -92,7 +94,7 @@ Le comportement est accroché par la fiche (`attachPageBehavior`), et retiré da
 | Modifier | absente. La fiche est déjà en édition |
 | Enregistrer | présent seulement si le brouillon est sale, le code est renseigné, le code n'est pas celui d'un autre cycle de la liste, et la composition a au moins un horaire |
 | Annuler | si le brouillon est sale : modale « Annuler les modifications ? », puis retour à la dernière version enregistrée. Création jamais modifiée : retour au catalogue |
-| Supprimer | fiche existante seulement. Modale « Supprimer ce cycle ? ». Confirmer : `POST /api/cycles/catalog/delete`, puis `/admin/cycles`. Échec : le message reste, on ne quitte pas |
+| Supprimer | fiche existante seulement. Pas sur `/new`, pas sur « Cycle introuvable. ». `frozenMessage` renseigné : le bouton reste, grisé, le survol est cette phrase (`deleteDisabledReason`). Pas de modale. Sinon : modale « Supprimer ce cycle ? ». Confirmer : `POST /api/cycles/catalog/delete`, puis `/admin/cycles`. Le serveur refuse encore un cycle affecté. La composition et les valeurs d'historique partent avec le cycle (brief 04). Les affectations aux ressources ne partent pas. Échec : le message reste, on ne quitte pas |
 | Dupliquer | la copie décrite plus haut |
 | Exporter | absent |
 
@@ -121,7 +123,7 @@ Les deux onglets sont déjà dans le formulaire : « Général et composition »
 
 Règles : `cronexia-gta-front-v2/instructions-tests-unitaires.md`.
 
-Pas de spec de page. Si une fonction pure est extraite (brouillon vide, décision de quitter, fusion de la réponse, copie), sa spec est à côté du fichier, dans la CI, sans `$typesGraphql`, sans `vi.mock`, sans copie d'enum.
+Pas de spec de page. Si une fonction pure est extraite (brouillon vide, décision de quitter, fusion de la réponse, copie), sa spec est à côté du fichier, dans la CI, sans `$typesGraphql`, sans `vi.mock`, sans copie d'enum. La décision Supprimer est la fonction fiche de `cycle-delete-offer.ts`. Sa spec est le brief 05. On n'en ajoute pas une seconde.
 
 Le brouillon vide a `scheduleCodes: []`, `parameters: {}` et `managements: ['ALL']`. La fusion garde `scheduleCodes` et `parameters` du brouillon. La copie pose le suffixe `_2` et ` (copie)`, et reste un brouillon de création.
 

@@ -64,7 +64,7 @@ Affichage : la frise `historyTimeline` à la date « en vigueur au ». Plus réc
 
 Ajout : valeur et date. Refus si la valeur est invalide pour le `kind`, si la date est vide, ou si une valeur existe déjà à cette date. On reste sur l'onglet Ajout.
 
-Édition : `historyError` refuse une valeur invalide, une date invalide, ou deux fois la même date. Enregistrer remplace l'historique de ce seul paramètre.
+Édition reprend la ligne de la fiche salarié : valeur, pastille, « Du », « au » en lecture seule, suppression. « au » est la veille de la date d'effet suivante, vide sur la ligne la plus récente. `historyError` refuse une valeur invalide, une date invalide, ou deux fois la même date. Valider remplace l'historique de ce seul paramètre et revient à l'affichage. Annuler ne modifie pas l'historique. On ne change pas cette modale : c'est déjà celle des horaires. `Number` reste en `kind` `duration`. `Boolean` reste en `kind` `boolean`.
 
 La modale écrit dans le brouillon. Rien n'est envoyé avant l'enregistrement de la fiche. Le mapper réécrit les `h:mm` en minutes et `Oui` / `Non` en booléen (brief 04).
 

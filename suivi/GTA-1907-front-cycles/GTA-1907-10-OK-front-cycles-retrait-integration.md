@@ -27,7 +27,7 @@ Ces fichiers affichent `CycleCatalogPage` avec `cycleCatalogFixture` et `schedul
 
 Il ne garde que `/admin/cycles` (la liste, `/admin/cycles/{code}` et `/admin/cycles/new`). Le commentaire au-dessus ne cite plus la maquette. Le titre, l'icône et le bouton « Ajouter un cycle » restent.
 
-Le motif des horaires, juste au-dessus, ne change pas. `_dev/integration/schedules` reste. Son retrait est [GTA-1906-10](../GTA-1906-front-schedules/GTA-1906-10-front-schedules-retrait-integration.md).
+Le motif des horaires, juste au-dessus, ne change pas. `_dev/integration/schedules` reste. Son retrait est [GTA-1906-10](../GTA-1906-OK-front-schedules/GTA-1906-10-front-schedules-retrait-integration.md).
 
 `TOOLBAR_PATH` dans `CycleCatalogPage.svelte` vaut encore `/_dev/integration/cycles`. Le brief 05 le passe à `/admin/cycles`. Ici, on vérifie qu'il ne reste aucune chaîne `_dev/integration/cycles`.
 

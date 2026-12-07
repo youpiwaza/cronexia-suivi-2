@@ -16,6 +16,8 @@ La page liste les cycles du back. Un clic met à jour le panneau du dessous, san
 
 Les cycles sont `data.cycles`. Chacun passe par `toCatalogCycle` (`cycle-catalog-map.ts`, brief 04), avec les horaires déjà passés dans `toCatalogSchedule`. Le tableau et le calendrier en ont besoin (couleurs, durées, modalités déduites). La fixture `cycleCatalogFixture` sort de `+page.svelte`. `scheduleCatalogFixture` aussi. Le code en dur `CYCLE_2X8` aussi.
 
+`frozenMessage` de chaque cycle (brief 04) alimente `frozenByCode`, code vers phrase. Absente ou vide : pas d'entrée. Le mapper ne la porte pas.
+
 Échec des cycles (`success` faux, ou appel sans JSON) : liste vide. Pas de repli sur la fixture. Une ligne au-dessus du tableau affiche `message`, ou le message de l'exception s'il n'y a pas de JSON. La barre de filtres reste. Pas de panneau. Un filtre qui ne garde aucune ligne n'est pas un échec : pas de cette ligne, tableau vide, pas de panneau.
 
 Échec des horaires seuls : les cycles restent. La même ligne affiche le message des horaires. Le mapper reçoit une liste d'horaires vide. Pas de repli sur `scheduleCatalogFixture`.
@@ -64,15 +66,17 @@ Fonction pure, dans `cycle-catalog-view.ts` : `cycleCatalogFiltersFromCookie`. C
 
 `page-config.ts` cible déjà `/admin/cycles` (titre « Catalogue des cycles », bouton « Ajouter un cycle »). `TOOLBAR_PATH` passe de `/_dev/integration/cycles` à `/admin/cycles`. L'argument de `attachPageBehavior` n'est pas lu : le comportement suit le composant monté. La chaîne change quand même.
 
-`formActions` : `['create', 'edit']`. Un bouton hors de cette liste n'est pas rendu, et son handler est `null`. Dupliquer n'est pas une `formAction` : sans `onDuplicate`, il n'est pas rendu. On ne retire pas Modifier en passant son handler à `null` : la barre bougerait.
+`formActions` : `['create', 'edit', 'delete']`. Un bouton hors de cette liste n'est pas rendu, et son handler est `null`. Dupliquer n'est pas une `formAction` : sans `onDuplicate`, il n'est pas rendu. On ne retire pas Modifier en passant son handler à `null` : la barre bougerait.
 
 | Action | Page d'accueil |
 | --- | --- |
 | Créer | Affiché. `/admin/cycles/new` |
 | Modifier | Affiché. Activé seulement si la ligne choisie est encore dans la liste filtrée (`whichForm === 'edition'`). Rien de sélectionné, ou sélection exclue par le filtre : grisé. Clic : `/admin/cycles/{code}` |
 | Enregistrer, Annuler | Hors de `formActions`. Pas de brouillon sur cette page |
-| Supprimer | Hors de `formActions` |
+| Supprimer | Affiché. Sans ligne choisie (le filtre a exclu le cycle, ou la liste est vide) : grisé, pas de survol. Ligne choisie et `frozenMessage` renseigné : grisé, le survol est cette phrase (`deleteDisabledReason`). La première ligne affichée est déjà sélectionnée, le bouton suit cette ligne. Sinon : modale « Supprimer ce cycle ? », puis `POST /api/cycles/catalog/delete`. Échec : le message reste, la ligne aussi. Succès : on reste sur `/admin/cycles`, la ligne part |
 | Dupliquer | Pas de `onDuplicate`. La copie est le brief 06 |
+
+La décision est `cycle-delete-offer.ts`, à côté de `cycle-catalog-view.ts`. Deux fonctions, les mêmes cas que `schedule-delete-offer.ts` : une pour la liste, une pour la fiche (brief 06). La maquette ne montre pas Supprimer et n'appelle pas la route.
 
 `/admin/cycles/new` et `/admin/cycles/[code]` n'existent pas encore. Les boutons pointent déjà vers elles. Les pages sont le brief 06.
 
@@ -102,7 +106,9 @@ Règles : `cronexia-gta-front-v2/instructions-tests-unitaires.md`.
 
 `cycleCatalogFiltersFromCookie` est couvert dans `cycle-catalog-view.spec.ts`, à côté de `filterCycleCatalog` : cookie vide, JSON invalide, modalité inconnue, groupe inconnu une fois la liste passée, recherche conservée. Chaînes en dur. Pas d'import de `$typesGraphql`, pas de `vi.mock`.
 
-La spec reste dans la CI. Si une spec charge un enum runtime depuis `$typesGraphql`, l'ajouter en fin de `test.exclude` dans `cronexia-gta-front-v2/app/vite.config.ts`.
+`cycle-delete-offer.spec.ts` couvre les deux fonctions, mêmes cas que `schedule-delete-offer.spec.ts` : création ou écran d'erreur sans bouton, fiche affectée grisée avec la phrase, fiche libre supprimable, liste sans sélection grisée sans phrase, liste affectée grisée avec la phrase, liste libre supprimable, phrase vide traitée comme absente. Chaînes en dur. Pas d'import de `$typesGraphql`, pas de `vi.mock`.
+
+Ces specs restent dans la CI. Si une spec charge un enum runtime depuis `$typesGraphql`, l'ajouter en fin de `test.exclude` dans `cronexia-gta-front-v2/app/vite.config.ts`.
 
 L'exécutant ne lance pas les tests depuis l'agent. Depuis `cronexia-gta-front-v2/app/` :
 

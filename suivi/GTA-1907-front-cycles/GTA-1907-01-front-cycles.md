@@ -29,7 +29,7 @@ Contraintes :
 
 ### ✅ Terminé / ⛓️ Contraintes de tailles de champs textes
 
-Déjà livré pour Cycle et Schedule. Voir [02](./GTA-1907-02-front-cycles-prerequis.md) et [GTA-1906-02](../GTA-1906-front-schedules/GTA-1906-02-OK-front-schedules-text-length-constraints.md).
+Déjà livré pour Cycle et Schedule. Voir [02](./GTA-1907-02-front-cycles-prerequis.md) et [GTA-1906-02](../GTA-1906-OK-front-schedules/GTA-1906-02-OK-front-schedules-text-length-constraints.md).
 
 - Code, libellé court, libellé long
 - Le contrôle back est la référence
@@ -76,6 +76,8 @@ Panneau sous le tableau, sans route dédiée : [05](./GTA-1907-05-front-cycles-p
 
 Les modalités ne sont pas un champ du cycle. Elles sont déduites des horaires de la composition (`deduceCycleManagements`).
 
+Supprimer est dans la barre du catalogue. Grisé sans ligne choisie, ou si le cycle est affecté : le survol est la phrase de l'API.
+
 ---
 ---
 ---
@@ -83,6 +85,8 @@ Les modalités ne sont pas un champ du cycle. Elles sont déduites des horaires 
 ## Page des détails
 
 Fiche `/admin/cycles/{code}` et création `/admin/cycles/new` : [06](./GTA-1907-06-front-cycles-page-fiche.md).
+
+Supprimer est aussi sur la fiche existante, grisé de la même façon. `/new` ne l'a pas.
 
 ---
 ---

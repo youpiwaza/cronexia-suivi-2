@@ -28,7 +28,7 @@ Nouvelles fonctions, à côté de `cycles.ts`. Pas d'enum importé depuis `$type
 
 Liste, pour le tableau et le panneau (brief 05) :
 
-- `idCycle`, `code`, `labelShort`, `labelLong`, `userGroup`, `color`
+- `idCycle`, `code`, `labelShort`, `labelLong`, `userGroup`, `color`, `frozenMessage`
 - `cycleOnSchedules { idCycleOnSchedule rank schedule { code } }`
 
 `type` n'est pas sélectionné. Le formulaire ne l'édite pas. Create ne l'envoie pas : le défaut Prisma `Daily schedules` s'applique. Update ne l'envoie pas : la valeur en base reste.
@@ -37,12 +37,14 @@ Pas de `cycleBolVals`, `cycleNbrVals`, `cycleEnumVals` ni `cycleOnResources` sur
 
 Le champ lu est `cycleOnSchedules` (modèle GraphQL). Le champ écrit, plus bas, est `cycleOnSchedule` (input). On ne renomme pas le schéma Prisma.
 
-Fiche, `cycle(code: …)`, les mêmes scalaires, les mêmes rangs, plus :
+Fiche, `cycle(code: …)`, les mêmes scalaires (y compris `frozenMessage`), les mêmes rangs, plus :
 
 - `cycleNbrVals { idCycleNbrVal value effectDate cycleReference { code type } }`
 - `cycleBolVals { idCycleBolVal value effectDate cycleReference { code type } }`
 
 `cycleEnumVals` n'est pas lu. `CycleReference` n'a pas de type enum.
+
+`frozenMessage` n'existe pas encore sur `Cycle`. Même forme que sur `Schedule` : champ résolu, chaîne nullable. La phrase humaine de `CRO_SCH_MOD_000000003` quand le cycle est affecté à au moins une ressource, sinon null. C'est la phrase déjà lancée par `assertCycleNotAssigned`. Le champ ne lance pas l'erreur : il renvoie la phrase, ou null. Le client ne la reconstruit pas. Ce n'est pas un champ de `CycleCatalogItem`. L'accueil en fait `frozenByCode` (code → phrase). La fiche garde la phrase du cycle ouvert. Absente ou vide : null.
 
 ---
 ---
@@ -68,7 +70,9 @@ L'input imbriqué `cycleOnSchedule` a `create`, `connect` et `disconnect`. Il n'
 - `createCycleNbrVal`, `deleteCycleNbrVal`
 - `createCycleBolVal`, `deleteCycleBolVal`
 
-Pas de dossier graphql pour ces six-là : les ajouter. L'update catalogue supprime les liens et les valeurs booléennes et numériques du cycle, puis les recrée depuis le brouillon. `cycleEnumVals` n'est ni lu ni supprimé.
+Pas de dossier graphql pour ces six-là : les ajouter. L'update catalogue supprime les liens et les valeurs booléennes et numériques du cycle, puis les recrée depuis le brouillon. `cycleEnumVals` n'est ni lu ni supprimé à l'update.
+
+`CyclesService.remove` refuse encore un cycle affecté (`assertCycleNotAssigned`). Ensuite, dans une transaction : `cycleOnSchedule`, `cycleBolVal`, `cycleNbrVal`, `cycleEnumVal`, puis le cycle. Les affectations aux ressources ne sont pas effacées. Les `cycleEnumVals` partent ici, même si le formulaire ne les lit pas. `CycleOnSchedule.cycleId` est obligatoire : sans ce delete, Prisma Restrict refuse le cycle dès qu'il a un jour. Les valeurs bol, nbr et enum ont un `cycleId` optionnel : sans ce delete, elles resteraient, avec un cycle nul.
 
 `schedule.connect` et `cycleReference.connect` utilisent le `code`. Le rang envoyé est l'index du brouillon plus un, comme les seeds (`rank: i + 1`).
 
@@ -134,7 +138,7 @@ Seul touché dans le formulaire : les trois `InputText` Code, Libellé court et 
 
 - `CycleCatalogTiles` et l'audit des composants : [03](./GTA-1907-03-front-cycles-composants-reutilisables.md).
 - Brancher `/admin/cycles` et retirer la fixture de la page : brief 05. Route : `cronexia-gta-front-v2/app/src/routes/(app)/(without-filters)/admin/cycles/`.
-- Route `[code]`, onglets, toolbar : brief 06. C'est lui qui appelle `GET /api/cycle-references` et `GET /api/schedules/catalog`.
+- Route `[code]`, onglets, toolbar de la fiche : brief 06. C'est lui qui appelle `GET /api/cycle-references` et `GET /api/schedules/catalog`. Le bouton Supprimer du catalogue est le brief 05, celui de la fiche le brief 06. Ils lisent `frozenMessage`. Ce brief ne dessine pas le bouton.
 - Identification, composition, paramètres à l'écran : briefs 07, 08, 09. Ils appellent les fonctions de ce brief.
 - Seeds, schéma Prisma, message `CRO_STR_000000001`, couleurs : déjà en place ([02](./GTA-1907-02-front-cycles-prerequis.md)).
 
