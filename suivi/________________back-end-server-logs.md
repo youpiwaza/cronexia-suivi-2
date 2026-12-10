@@ -1,49 +1,59 @@
 ═══════════════════════════════════════════════════════
 🔴 MERCURIUS ERROR DEBUG
 ═══════════════════════════════════════════════════════
-Error message: Cannot read properties of undefined (reading 'value')
-Error path: [ 'absenceRightGenerate' ]
-Error locations: [
-  {
-    "line": 3,
-    "column": 5
-  }
-]
+Error message: Graphql validation error
+Error path: undefined
+Error locations: undefined
 Error extensions: {}
 ───────────────────────────────────────────────────────
-Original Error name: TypeError
-Original Error message: Cannot read properties of undefined (reading 'value')
-Original Error: TypeError: Cannot read properties of undefined (reading 'value')
-    at valueFromType (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/value-from-type.ts:39:53)
-    at <anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/extract-values-from-typed-array.ts:12:38)
-    at Array.forEach (<anonymous>)
-    at extractValuesFromTypedArray (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/extract-values-from-typed-array.ts:11:28)
-    at createCriteriaQuery (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/create-criteria-query.ts:21:53)
-    at createResourceQueryFromPopulation (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/create-resource-query-from-population.ts:65:37)
-    at craftResourceWhereInputFromPopulations (/home/youpiwaza/code/cronexia-gta-back/app/src/_utility/resource/craft-resource-where-input-from-populations.ts:21:52)
-    at gatherResourcesFromTargetPopAndDedup (/home/youpiwaza/code/cronexia-gta-back/app/src/absence-rights/functions/generate/02-gather-resources-from-target-pop-and-dedup.ts:22:68)
-    at absenceRightGenerate (/home/youpiwaza/code/cronexia-gta-back/app/src/absence-rights/functions/generate/00-absence-right-generate.ts:47:76)
-    at async AbsenceRightsResolver.absenceRightGenerate (/home/youpiwaza/code/cronexia-gta-back/app/src/absence-rights/absence-rights.resolver.ts:1426:20)
+Original Error name: FastifyError
+Original Error message: Graphql validation error
+Original Error: FastifyError [Error]: Graphql validation error
+    at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:611:21)
+    at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
+    at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
+    at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
+    at Object.<anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:415:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  code: 'MER_ERR_GQL_VALIDATION',
+  statusCode: 400,
+  errors: [
+    GraphQLError: Field "connect" of required type "FindUniquePeriodInput!" was not provided.
+        at coerceInputValueImpl (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:158:13)
+        at coerceInputValueImpl (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:167:34)
+        at coerceInputValueImpl (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:96:14)
+        at coerceInputValue (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:79:10)
+        at coerceVariableValues (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/execution/values.js:200:69)
+        at getVariableValues (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/execution/values.js:113:21)
+        at buildExecutionContext (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/execution/execute.js:506:63)
+        at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:602:32)
+        at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
+        at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
+        at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
+        at Object.<anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:415:14)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+      message: 'Variable "$data" got invalid value { create: { value: 1, unit: "days" } } at "data.reportDelay"; Field "connect" of required type "FindUniquePeriodInput!" was not provided.',
+      path: undefined,
+      locations: [Array],
+      extensions: [Object: null prototype] {}
+    }
+  ]
+}
 ───────────────────────────────────────────────────────
 All execution errors:
-  [0] Cannot read properties of undefined (reading 'value')
-      at line 3, column 5
+  [0] Graphql validation error
 ═══════════════════════════════════════════════════════
 More details
 ---
-TypeError: Cannot read properties of undefined (reading 'value')
-    at valueFromType (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/value-from-type.ts:39:53)
-    at <anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/extract-values-from-typed-array.ts:12:38)
-    at Array.forEach (<anonymous>)
-    at extractValuesFromTypedArray (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/extract-values-from-typed-array.ts:11:28)
-    at createCriteriaQuery (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/create-criteria-query.ts:21:53)
-    at createResourceQueryFromPopulation (/home/youpiwaza/code/cronexia-gta-back/app/src/resources/functions/populations/create-resource-query-from-population.ts:65:37)
-    at craftResourceWhereInputFromPopulations (/home/youpiwaza/code/cronexia-gta-back/app/src/_utility/resource/craft-resource-where-input-from-populations.ts:21:52)
-    at gatherResourcesFromTargetPopAndDedup (/home/youpiwaza/code/cronexia-gta-back/app/src/absence-rights/functions/generate/02-gather-resources-from-target-pop-and-dedup.ts:22:68)
-    at absenceRightGenerate (/home/youpiwaza/code/cronexia-gta-back/app/src/absence-rights/functions/generate/00-absence-right-generate.ts:47:76)
-    at async AbsenceRightsResolver.absenceRightGenerate (/home/youpiwaza/code/cronexia-gta-back/app/src/absence-rights/absence-rights.resolver.ts:1426:20) {
-  path: [ 'absenceRightGenerate' ],
-  locations: [ { line: 3, column: 5 } ],
+FastifyError: Graphql validation error
+    at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:611:21)
+    at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
+    at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
+    at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
+    at Object.<anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:415:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  path: undefined,
+  locations: undefined,
   extensions: [Object: null prototype] {}
 }
 ---
@@ -55,9 +65,9 @@ TypeError: Cannot read properties of undefined (reading 'value')
 
 [
   {
-    message: "Cannot read properties of undefined (reading 'value')",
-    locations: [ [Object] ],
-    path: [ 'absenceRightGenerate' ]
+    message: 'Graphql validation error',
+    locations: undefined,
+    path: undefined
   }
 ]
 
