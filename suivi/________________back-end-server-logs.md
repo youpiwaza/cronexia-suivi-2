@@ -1,74 +1,80 @@
+---
+PrismaClientExceptionFilter
+---
+PrismaClientKnownRequestError:
+Invalid `this.prisma.arExercise.create()` invocation in
+/home/youpiwaza/code/cronexia-gta-back/app/src/ar-exercises/ar-exercises.service.ts:43:35
+
+  40
+  41 // * create
+  42 async create(data: PrismaClient.ArExerciseCreateInput): Promise<ArExercise> {
+→ 43   return this.prisma.arExercise.create(
+Unique constraint failed on the fields: (`arVersionId`,`exerciseYear`)
+    at ei.handleRequestError (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:125:7268)
+    at ei.handleAndLogRequestError (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:125:6593)
+    at ei.request (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:125:6300)
+    at async a (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:134:9551) {
+  code: 'P2002',
+  meta: {
+    modelName: 'ArExercise',
+    target: [ 'arVersionId', 'exerciseYear' ]
+  },
+  clientVersion: '6.19.3'
+}
+---
+---
+---
+ArExercise > (arVersionId, exerciseYear): la valeur renseignée est déjà utilisée et doit être unique.
 ═══════════════════════════════════════════════════════
 🔴 MERCURIUS ERROR DEBUG
 ═══════════════════════════════════════════════════════
-Error message: Graphql validation error
-Error path: undefined
-Error locations: undefined
+Error message: Conflict
+Error path: [ 'createArExercise' ]
+Error locations: [
+  {
+    "line": 3,
+    "column": 5
+  }
+]
 Error extensions: {}
 ───────────────────────────────────────────────────────
-Original Error name: FastifyError
-Original Error message: Graphql validation error
-Original Error: FastifyError [Error]: Graphql validation error
-    at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:611:21)
-    at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
-    at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
-    at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
-    at Object.<anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:415:14)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
-  code: 'MER_ERR_GQL_VALIDATION',
-  statusCode: 400,
-  errors: [
-    GraphQLError: Field "connect" of required type "FindUniquePeriodInput!" was not provided.
-        at coerceInputValueImpl (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:158:13)
-        at coerceInputValueImpl (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:167:34)
-        at coerceInputValueImpl (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:96:14)
-        at coerceInputValue (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/utilities/coerceInputValue.js:79:10)
-        at coerceVariableValues (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/execution/values.js:200:69)
-        at getVariableValues (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/execution/values.js:113:21)
-        at buildExecutionContext (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/graphql/execution/execute.js:506:63)
-        at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:602:32)
-        at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
-        at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
-        at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
-        at Object.<anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:415:14)
-        at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
-      message: 'Variable "$data" got invalid value { create: { value: 1, unit: "days" } } at "data.reportDelay"; Field "connect" of required type "FindUniquePeriodInput!" was not provided.',
-      path: undefined,
-      locations: [Array],
-      extensions: [Object: null prototype] {}
-    }
-  ]
+Original Error name: ConflictException
+Original Error message: Conflict
+Original Error: ConflictException: Conflict
+    at PrismaClientExceptionFilter.catch (/home/youpiwaza/code/cronexia-gta-back/app/src/_utility/filters/exception/prisma-exception.filter.ts:268:15)
+    at ExternalExceptionsHandler.invokeCustomFilters (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:31:32)
+    at ExternalExceptionsHandler.next (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:14:29)
+    at Object.createArExercise (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/helpers/external-proxy.js:14:42)
+    at async Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:650:23) {
+  response: {
+    statusCode: 409,
+    message: 'Conflict',
+    details: {
+      description: 'La valeur renseignée est déjà utilisée et doit être unique.',
+      prisma: [Object]
+    },
+    errorCronexia: null
+  },
+  status: 409,
+  options: {}
 }
 ───────────────────────────────────────────────────────
 All execution errors:
-  [0] Graphql validation error
+  [0] Conflict
+      at line 3, column 5
 ═══════════════════════════════════════════════════════
 More details
 ---
-FastifyError: Graphql validation error
-    at Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:611:21)
-    at _Reply.graphql (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:302:16)
-    at executeQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:240:18)
-    at executeRegularQuery (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:253:12)
-    at Object.<anonymous> (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/lib/routes.js:415:14)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
-  path: undefined,
-  locations: undefined,
+ConflictException: Conflict
+    at PrismaClientExceptionFilter.catch (/home/youpiwaza/code/cronexia-gta-back/app/src/_utility/filters/exception/prisma-exception.filter.ts:268:15)
+    at ExternalExceptionsHandler.invokeCustomFilters (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:31:32)
+    at ExternalExceptionsHandler.next (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:14:29)
+    at Object.createArExercise (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/helpers/external-proxy.js:14:42)
+    at async Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:650:23) {
+  path: [ 'createArExercise' ],
+  locations: [ { line: 3, column: 5 } ],
   extensions: [Object: null prototype] {}
 }
 ---
 ---
----
-!originalError instanceof HttpException
-
----
-
-[
-  {
-    message: 'Graphql validation error',
-    locations: undefined,
-    path: undefined
-  }
-]
-
 ---

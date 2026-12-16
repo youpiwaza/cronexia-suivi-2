@@ -1,42 +1,55 @@
-3:10:29 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigPage.svelte:67:54 This reference only captures the initial value of `absenceRight`. Did you mean to reference it inside a derived instead?
+✔ Parse Configuration
+✔ Generate outputs
+vite v8.1.4 building ssr environment for production...
+transforming (1872) src/routes/components/cronexia/calendar/ManageCalendars.svelte4:30:02 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config-po/AdminRightConfigPagePo.svelte:41:54 This reference only captures the initial value of `absenceRight`. Did you mean to reference it inside a derived instead?
 https://svelte.dev/e/state_referenced_locally
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1220:2 Unused CSS selector ".admin-right-config-divider"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1227:2 Unused CSS selector ".admin-right-config-divider--tight"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1281:2 Unused CSS selector ".admin-right-config-field-group--tight"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1286:2 Unused CSS selector ".admin-right-config-field-group--tight :global(.cx-switch__label)"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1301:2 Unused CSS selector ".admin-right-config-field-missing"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1306:2 Unused CSS selector ".admin-right-config-masked-row"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1314:2 Unused CSS selector ".admin-right-config-masked-row > :global(.cx-field)"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1315:2 Unused CSS selector ".admin-right-config-masked-row > :global(.form-section)"
-https://svelte.dev/e/css_unused_selector
-3:10:30 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1320:2 Unused CSS selector ".admin-right-config-masked"
-https://svelte.dev/e/css_unused_selector
-3:10:38 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigPage.svelte:67:54 This reference only captures the initial value of `absenceRight`. Did you mean to reference it inside a derived instead?
+39:   // 🧺 Variables
+40:   // * Départ : date d'effet la plus récente. Pas l'index 0.
+41:   let idArVersion = $state(resolveAdminRightVersionId(absenceRight, ''));
+                                                                      ^
+42:
+43:   // * Si le droit change et que l'id courant n'y est pas, revenir à la plus récente.
+transforming (1886) src/routes/components/materials/MdOutlinedSvelecte.svelte4:30:03 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config2/AdminRightConfigPage.svelte:41:54 This reference only captures the initial value of `absenceRight`. Did you mean to reference it inside a derived instead?
 https://svelte.dev/e/state_referenced_locally
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1220:2 Unused CSS selector ".admin-right-config-divider"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1227:2 Unused CSS selector ".admin-right-config-divider--tight"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1281:2 Unused CSS selector ".admin-right-config-field-group--tight"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1286:2 Unused CSS selector ".admin-right-config-field-group--tight :global(.cx-switch__label)"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1301:2 Unused CSS selector ".admin-right-config-field-missing"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1306:2 Unused CSS selector ".admin-right-config-masked-row"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1314:2 Unused CSS selector ".admin-right-config-masked-row > :global(.cx-field)"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1315:2 Unused CSS selector ".admin-right-config-masked-row > :global(.form-section)"
-https://svelte.dev/e/css_unused_selector
-3:10:39 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config/AdminRightConfigForm.svelte:1320:2 Unused CSS selector ".admin-right-config-masked"
-https://svelte.dev/e/css_unused_selector
-Avoid calling `fetch` eagerly during server-side rendering — put your `fetch` calls inside `onMount` or a `load` function instead
-Avoid calling `fetch` eagerly during server-side rendering — put your `fetch` calls inside `onMount` or a `load` function instead
+39:   // 🧺 Variables
+40:   // * Départ : date d'effet la plus récente. Pas l'index 0.
+41:   let idArVersion = $state(resolveAdminRightVersionId(absenceRight, ''));
+                                                                      ^
+42:
+43:   // * Si le droit change et que l'id courant n'y est pas, revenir à la plus récente.
+transforming (2812) src/routes/components/cronexia/collective-schedule/CollectiveScheduleGrid.svelte4:30:07 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-hr-collective/HrCollectiveRightsTable.svelte:45:4 This reference only captures the initial value of `display`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+43:   // * Départ : aucune ligne cochée.
+44:   let selectedLineIds = $state<string[]>(
+45:     display.groups
+               ^
+46:       .flatMap((group) => group.lines)
+47:       .filter((line) => line.checked)
+✓ 4478 modules transformed.
+vite v8.1.4 building client environment for production...
+transforming (1204) src/routes/components/common/ThemeColorPicker.svelte4:30:22 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config-po/AdminRightConfigPagePo.svelte:41:54 This reference only captures the initial value of `absenceRight`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+39:   // 🧺 Variables
+40:   // * Départ : date d'effet la plus récente. Pas l'index 0.
+41:   let idArVersion = $state(resolveAdminRightVersionId(absenceRight, ''));
+                                                                      ^
+42:
+43:   // * Si le droit change et que l'id courant n'y est pas, revenir à la plus récente.
+transforming (1252) src/routes/(app)/(without-filters)/demo/components/form/CronexiaForm.svelte4:30:23 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-admin-config2/AdminRightConfigPage.svelte:41:54 This reference only captures the initial value of `absenceRight`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+39:   // 🧺 Variables
+40:   // * Départ : date d'effet la plus récente. Pas l'index 0.
+41:   let idArVersion = $state(resolveAdminRightVersionId(absenceRight, ''));
+                                                                      ^
+42:
+43:   // * Si le droit change et que l'id courant n'y est pas, revenir à la plus récente.
+transforming (2008) src/routes/components/common/widgets/WidgetValidationDemandes.svelte4:30:27 PM [vite-plugin-svelte] src/routes/components/cronexia/rights-hr-collective/HrCollectiveRightsTable.svelte:45:4 This reference only captures the initial value of `display`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+43:   // * Départ : aucune ligne cochée.
+44:   let selectedLineIds = $state<string[]>(
+45:     display.groups
+               ^
+46:       .flatMap((group) => group.lines)
+47:       .filter((line) => line.checked)
+✓ 4404 modules transformed.
+computing gzip size...
