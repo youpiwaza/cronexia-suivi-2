@@ -13,7 +13,7 @@ Acquisition du 01/06/2026 au 31/05/2027, prise du 01/06/2027 au 31/05/2028. Les 
 3. **Report, le 01/06/2028** (lendemain de la fin de prise). Seul ce qui reste en acquis après les prises est concerné. Le plafond de 5 part en report (débit acquis, crédit report). L’excédent est une perte d’acquis le même jour.
 4. **Perte de report, le 01/09/2028** (3 mois après). Ce qui reste en report après les prises de report.
 
-Sans report automatique, ou sans délai positif, le reste d’en cours serait perdu le jour de l’acquis, sans arrondi. Il n’existe pas de modèle `lossInProgress` : ce cas lève `CRO_AR_000000023` avant d’écrire les lignes de la resource. Les deux populations DCP ne prennent pas ce chemin. La suppression des anciennes lignes générées a déjà eu lieu avant cette erreur.
+La bascule en cours → acquis a toujours lieu. Report automatique + délai : chaîne 3–4 ci-dessus. Report manuel (délai, automatique off) : le reliquat reste en acquis. Sans délai : `lossAcquisition` le lendemain de la fin de prise. Le modèle `lossInProgress` existe au catalog (`PERTE_EN_COURS`) ; le planner ne l’émet pas pour ces trois cas. GTA-2004 : [`../GTA-2004-abs-rights-adjustments/01-fix-lossInProgress.md`](../GTA-2004-abs-rights-adjustments/01-fix-lossInProgress.md).
 
 ## Ce que le calcul compte
 

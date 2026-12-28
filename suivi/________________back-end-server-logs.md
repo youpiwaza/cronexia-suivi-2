@@ -1,80 +1,62 @@
----
-PrismaClientExceptionFilter
----
-PrismaClientKnownRequestError:
-Invalid `this.prisma.arExercise.create()` invocation in
-/home/youpiwaza/code/cronexia-gta-back/app/src/ar-exercises/ar-exercises.service.ts:43:35
+Summary of all failing tests
+FAIL user-profile-instances/functions/workflow-resource/user-profile-instance-update-wrls-status-with-cascade.spec.ts
+  ● userProfileInstanceUpdateWrlsStatusWithCascade — demande d’annulation › valide sans contrôle de pièces jointes ni de délai différé
 
-  40
-  41 // * create
-  42 async create(data: PrismaClient.ArExerciseCreateInput): Promise<ArExercise> {
-→ 43   return this.prisma.arExercise.create(
-Unique constraint failed on the fields: (`arVersionId`,`exerciseYear`)
-    at ei.handleRequestError (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:125:7268)
-    at ei.handleAndLogRequestError (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:125:6593)
-    at ei.request (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:125:6300)
-    at async a (/home/youpiwaza/code/cronexia-gta-back/app/prisma/generated/client/runtime/library.js:134:9551) {
-  code: 'P2002',
-  meta: {
-    modelName: 'ArExercise',
-    target: [ 'arVersionId', 'exerciseYear' ]
-  },
-  clientVersion: '6.19.3'
-}
----
----
----
-ArExercise > (arVersionId, exerciseYear): la valeur renseignée est déjà utilisée et doit être unique.
-═══════════════════════════════════════════════════════
-🔴 MERCURIUS ERROR DEBUG
-═══════════════════════════════════════════════════════
-Error message: Conflict
-Error path: [ 'createArExercise' ]
-Error locations: [
-  {
-    "line": 3,
-    "column": 5
-  }
-]
-Error extensions: {}
-───────────────────────────────────────────────────────
-Original Error name: ConflictException
-Original Error message: Conflict
-Original Error: ConflictException: Conflict
-    at PrismaClientExceptionFilter.catch (/home/youpiwaza/code/cronexia-gta-back/app/src/_utility/filters/exception/prisma-exception.filter.ts:268:15)
-    at ExternalExceptionsHandler.invokeCustomFilters (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:31:32)
-    at ExternalExceptionsHandler.next (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:14:29)
-    at Object.createArExercise (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/helpers/external-proxy.js:14:42)
-    at async Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:650:23) {
-  response: {
-    statusCode: 409,
-    message: 'Conflict',
-    details: {
-      description: 'La valeur renseignée est déjà utilisée et doit être unique.',
-      prisma: [Object]
-    },
-    errorCronexia: null
-  },
-  status: 409,
-  options: {}
-}
-───────────────────────────────────────────────────────
-All execution errors:
-  [0] Conflict
-      at line 3, column 5
-═══════════════════════════════════════════════════════
-More details
----
-ConflictException: Conflict
-    at PrismaClientExceptionFilter.catch (/home/youpiwaza/code/cronexia-gta-back/app/src/_utility/filters/exception/prisma-exception.filter.ts:268:15)
-    at ExternalExceptionsHandler.invokeCustomFilters (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:31:32)
-    at ExternalExceptionsHandler.next (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/exceptions/external-exceptions-handler.js:14:29)
-    at Object.createArExercise (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/@nestjs/core/helpers/external-proxy.js:14:42)
-    at async Object.fastifyGraphQl [as graphql] (/home/youpiwaza/code/cronexia-gta-back/app/node_modules/mercurius/index.js:650:23) {
-  path: [ 'createArExercise' ],
-  locations: [ { line: 3, column: 5 } ],
-  extensions: [Object: null prototype] {}
-}
----
----
----
+    syncManualTakesForWorkflowResource requires PopulationsService and ResourcesService
+
+      42 |
+      209 |         prisma: tx,
+    > 210 |         populationsService: eventRightsGuardDeps.populationsService,
+          |                             ^
+      211 |         resourcesService: eventRightsGuardDeps.resourcesService,
+      212 |         idWorkflowResource,
+      213 |       });
+
+      at resources/functions/workflow-resource/resources-submit-workflow-resource.ts:210:29
+      at resourcesSubmitWorkflowResource (resources/functions/workflow-resource/resources-submit-workflow-resource.ts:168:21)
+      at submit (resources/functions/workflow-resource/resources-submit-workflow-resource.spec.ts:407:5)
+      at Object.<anonymous> (resources/functions/workflow-resource/resources-submit-workflow-resource.spec.ts:421:24)
+
+  ● resourcesSubmitWorkflowResource — GTA-1911 génération › solde de droit insuffisant → la soumission validée est rejetée
+
+    expect(received).rejects.toBeInstanceOf(expected)
+
+    Expected constructor: BadRequestException
+    Received constructor: ReferenceError
+
+      556 |         enqueue,
+      557 |       ),
+    > 558 |     ).rejects.toBeInstanceOf(BadRequestException);
+          |               ^
+      559 |
+      560 |     expect(enqueue).not.toHaveBeenCalled();
+      561 |   });
+
+      at Object.toBeInstanceOf (../node_modules/expect/build/index.js:218:22)
+      at Object.<anonymous> (resources/functions/workflow-resource/resources-submit-workflow-resource.spec.ts:558:15)
+
+  ● resourcesSubmitWorkflowResource — GTA-1911 génération › eventByDay sans valideur passe les dates de ligne a la generation
+
+    ReferenceError: eventRightsGuardDeps is not defined
+
+      208 |       await syncManualTakesForWorkflowResource({
+      209 |         prisma: tx,
+    > 210 |         populationsService: eventRightsGuardDeps.populationsService,
+          |                             ^
+      211 |         resourcesService: eventRightsGuardDeps.resourcesService,
+      212 |         idWorkflowResource,
+      213 |       });
+
+      at resources/functions/workflow-resource/resources-submit-workflow-resource.ts:210:29
+      at resourcesSubmitWorkflowResource (resources/functions/workflow-resource/resources-submit-workflow-resource.ts:168:21)
+      at submit (resources/functions/workflow-resource/resources-submit-workflow-resource.spec.ts:407:5)
+      at Object.<anonymous> (resources/functions/workflow-resource/resources-submit-workflow-resource.spec.ts:583:5)
+
+
+Test Suites: 2 failed, 401 passed, 403 total
+Tests:       6 failed, 2919 passed, 2925 total
+Snapshots:   0 total
+Time:        61.142 s
+Ran all test suites.
+error: script "test" exited with code 1
+Error: Process completed with exit code 1.
