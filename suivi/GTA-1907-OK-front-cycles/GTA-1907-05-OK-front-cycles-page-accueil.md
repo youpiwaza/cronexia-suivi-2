@@ -66,7 +66,7 @@ Fonction pure, dans `cycle-catalog-view.ts` : `cycleCatalogFiltersFromCookie`. C
 
 `page-config.ts` cible déjà `/admin/cycles` (titre « Catalogue des cycles », bouton « Ajouter un cycle »). `TOOLBAR_PATH` passe de `/_dev/integration/cycles` à `/admin/cycles`. L'argument de `attachPageBehavior` n'est pas lu : le comportement suit le composant monté. La chaîne change quand même.
 
-`formActions` : `['create', 'edit', 'delete']`. Un bouton hors de cette liste n'est pas rendu, et son handler est `null`. Dupliquer n'est pas une `formAction` : sans `onDuplicate`, il n'est pas rendu. On ne retire pas Modifier en passant son handler à `null` : la barre bougerait.
+`formActions` : `['create', 'edit', 'delete']`. Un bouton hors de cette liste n'est pas rendu, et son handler est `null`. Dupliquer n'est pas une `formAction` : il est rendu dès que `onDuplicate` est posé. On ne retire pas Modifier en passant son handler à `null` : la barre bougerait.
 
 | Action | Page d'accueil |
 | --- | --- |
@@ -74,7 +74,7 @@ Fonction pure, dans `cycle-catalog-view.ts` : `cycleCatalogFiltersFromCookie`. C
 | Modifier | Affiché. Activé seulement si la ligne choisie est encore dans la liste filtrée (`whichForm === 'edition'`). Rien de sélectionné, ou sélection exclue par le filtre : grisé. Clic : `/admin/cycles/{code}` |
 | Enregistrer, Annuler | Hors de `formActions`. Pas de brouillon sur cette page |
 | Supprimer | Affiché. Sans ligne choisie (le filtre a exclu le cycle, ou la liste est vide) : grisé, pas de survol. Ligne choisie et `frozenMessage` renseigné : grisé, le survol est cette phrase (`deleteDisabledReason`). La première ligne affichée est déjà sélectionnée, le bouton suit cette ligne. Sinon : modale « Supprimer ce cycle ? », puis `POST /api/cycles/catalog/delete`. Échec : le message reste, la ligne aussi. Succès : on reste sur `/admin/cycles`, la ligne part |
-| Dupliquer | Pas de `onDuplicate`. La copie est le brief 06 |
+| Dupliquer | Toujours affiché. Grisé sans ligne visible (`duplicateDisabled`). Clic : `/admin/cycles/new?duplicate={code}` (`catalogDuplicateUrl`). La liste n'a pas l'historique des paramètres : `/new` recharge la fiche (brief 06) |
 
 La décision est `cycle-delete-offer.ts`, à côté de `cycle-catalog-view.ts`. Deux fonctions, les mêmes cas que `schedule-delete-offer.ts` : une pour la liste, une pour la fiche (brief 06). La maquette ne montre pas Supprimer et n'appelle pas la route.
 

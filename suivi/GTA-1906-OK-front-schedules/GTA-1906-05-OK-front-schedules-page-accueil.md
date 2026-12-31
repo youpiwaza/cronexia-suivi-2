@@ -76,7 +76,7 @@ Fonction pure, dans `schedule-catalog-view.ts` : `scheduleCatalogFiltersFromCook
 
 `page-config.ts` cible déjà `/admin/schedules` (titre « Catalogue des horaires », bouton « Ajouter un horaire »). `TOOLBAR_PATH` passe de `/_dev/integration/schedules` à `/admin/schedules`. L'argument de `attachPageBehavior` n'est pas lu : le comportement suit le composant monté. La chaîne change quand même.
 
-`formActions` : `['create', 'edit']`. Un bouton hors de cette liste n'est pas rendu, et son handler est `null`. Dupliquer n'est pas une `formAction` : sans `onDuplicate`, il n'est pas rendu. On ne retire pas Modifier en passant son handler à `null` : la barre bougerait.
+`formActions` : `['create', 'edit']`. Un bouton hors de cette liste n'est pas rendu, et son handler est `null`. Dupliquer n'est pas une `formAction` : il est rendu dès que `onDuplicate` est posé. On ne retire pas Modifier en passant son handler à `null` : la barre bougerait.
 
 | Action | Page d'accueil |
 | --- | --- |
@@ -84,7 +84,7 @@ Fonction pure, dans `schedule-catalog-view.ts` : `scheduleCatalogFiltersFromCook
 | Modifier | Affiché. Activé seulement si la ligne choisie est encore dans la liste filtrée (`whichForm === 'edition'`). Rien de sélectionné, ou sélection exclue par le filtre : grisé. Clic : `/admin/schedules/{code}` |
 | Enregistrer, Annuler | Hors de `formActions`. Pas de brouillon sur cette page |
 | Supprimer | Hors de `formActions` |
-| Dupliquer | Pas de `onDuplicate`. Le brief source le laisse en `TODO` |
+| Dupliquer | Toujours affiché. Grisé sans ligne visible (`duplicateDisabled`). Clic : `/admin/schedules/new?duplicate={code}` (`catalogDuplicateUrl`). La liste n'a pas les plages ni les paramètres : `/new` recharge la fiche (brief 06) |
 
 `/admin/schedules/new` et `/admin/schedules/[code]` n'existent pas encore. Les boutons pointent déjà vers elles. Les pages sont le brief 06.
 
